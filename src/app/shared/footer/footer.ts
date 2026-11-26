@@ -1,76 +1,42 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
-interface Branch {
-  tags: string[];
-  zone: string;
-  phoneLabel: string;
-  phoneHref: string;
-  address: string;
-  city: string;
-  mapsUrl: string;
-}
-
-interface FooterLink {
+interface LinkFooter {
   label: string;
-  path: string;
+  ruta: string;
 }
 
-const mapsSearch = (query: string) =>
-  `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
+interface RedSocial {
+  nombre: 'linkedin' | 'instagram' | 'whatsapp';
+  label: string;
+  url: string;
+}
 
 @Component({
   selector: 'app-footer',
   imports: [RouterLink],
   templateUrl: './footer.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  host: { class: 'block' },
 })
 export class Footer {
-  protected readonly year = new Date().getFullYear();
-
-  // Casa Central y Zona Cuyo comparten dirección → una sola tarjeta
-  protected readonly branches: Branch[] = [
-    {
-      tags: ['Casa Central', 'Planta de Reconstrucción', 'Distribución Cuyo'],
-      zone: 'Mendoza',
-      phoneLabel: '(0261) 405-3000 opción 2',
-      phoneHref: 'tel:+542614053000,2',
-      address: 'Calle Diamante 370',
-      city: 'Godoy Cruz, Mendoza',
-      mapsUrl: mapsSearch('Guerrini Neumáticos, Calle Diamante 370, Godoy Cruz, Mendoza'),
-    },
-    {
-      tags: ['Distribución y Ventas'],
-      zone: 'Zona Buenos Aires',
-      phoneLabel: '(011) 4016-3000',
-      phoneHref: 'tel:+541140163000',
-      address: 'Av. Amancio Alcorta 2138',
-      city: 'Parque Patricios, CABA',
-      mapsUrl: mapsSearch('Guerrini Neumáticos, Av. Amancio Alcorta 2138, CABA'),
-    },
-    {
-      tags: ['Distribución y Ventas'],
-      zone: 'Zona Sur',
-      phoneLabel: '(0299) 440-2682',
-      phoneHref: 'tel:+542994402682',
-      address: 'Perticone 1137',
-      city: 'Neuquén',
-      mapsUrl: mapsSearch('AutoShop Neuquén, Perticone 1137, Neuquén'),
-    },
+  // Ajustá las rutas a las de tu app
+  readonly links: LinkFooter[] = [
+    { label: 'Productos', ruta: '/productos' },
+    { label: 'Reconstrucción', ruta: '/reconstruccion' },
+    { label: 'Minorista', ruta: '/minorista' },
+    { label: 'Mayorista', ruta: '/mayorista' },
+    { label: 'Nuestra empresa', ruta: '/nuestra-empresa' },
+    { label: 'Contacto', ruta: '/contacto' },
+    { label: 'Trabajá con nosotros', ruta: '/trabaja-con-nosotros' },
+    { label: 'Nuevos clientes', ruta: '/nuevos-clientes' },
   ];
 
-  protected readonly navLinks: FooterLink[] = [
-    { label: 'Productos', path: '/productos' },
-    { label: 'Reconstrucción', path: '/reconstruccion' },
-    { label: 'Minorista', path: '/minorista' },
-    { label: 'Mayorista', path: '/mayorista' },
-    { label: 'Nosotros', path: '/nosotros' },
-    { label: 'Contacto', path: '/contacto' },
+  // Completá con las URLs reales
+  readonly redes: RedSocial[] = [
+    { nombre: 'linkedin', label: 'LinkedIn', url: 'https://www.linkedin.com/' },
+    { nombre: 'instagram', label: 'Instagram', url: 'https://www.instagram.com/' },
+    { nombre: 'whatsapp', label: 'WhatsApp', url: 'https://wa.me/' },
   ];
 
-  protected readonly bottomLinks: FooterLink[] = [
-    { label: 'Trabajá con Nosotros', path: '/trabaja-con-nosotros' },
-    { label: 'Nuevos Clientes', path: '/nuevos-clientes' },
-  ];
+  readonly anio = new Date().getFullYear();
 }
