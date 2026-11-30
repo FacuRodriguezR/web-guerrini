@@ -5,8 +5,8 @@
 </app-page-hero>
 
 <!-- ===== Canales de atención ===== -->
-<section class="relative -mt-10 sm:-mt-12">
-    <div class="mx-auto grid max-w-5xl gap-5 px-3 sm:px-6 md:grid-cols-2">
+<section class="relative -mt-10 pb-24 sm:-mt-12">
+    <div class="mx-auto grid max-w-xl gap-5 px-3 sm:px-6">
         @for (channel of channels; track channel.title) {
         <article
             class="group relative flex flex-col overflow-hidden rounded-3xl bg-white p-8 shadow-lg shadow-guerrini-black/5 ring-1 ring-guerrini-black/5 transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl hover:shadow-guerrini-black/10 sm:p-10">
@@ -83,7 +83,7 @@
 </section>
 
 <!-- ===== Formulario ===== -->
-<section class="py-20 sm:py-28">
+<!-- <section class="py-20 sm:py-28">
     <div class="mx-auto grid max-w-6xl items-center gap-10 px-3 sm:px-6 lg:grid-cols-[1fr_1.15fr] lg:gap-14">
         <div>
             <span class="text-xs font-semibold uppercase tracking-[0.25em] text-guerrini-red">Escribinos</span>
@@ -110,4 +110,4 @@
         <app-quote-form title="Dejanos tu consulta" subtitle="Completá tus datos y te respondemos a la brevedad."
             (submitted)="onQuote($event)" />
     </div>
-</section>
+</section> -->

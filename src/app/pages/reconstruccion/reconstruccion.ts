@@ -21,6 +21,11 @@ interface Certification {
   imports: [NgOptimizedImage, PageHero, QuoteForm, FeaturesBand],
   templateUrl: './reconstruccion.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  // Toda la página usa el verde de Guerrini Reconstrucción como acento
+  host: {
+    class:
+      'block [--accent:var(--color-guerrini-reconstruccion-middle)] [--accent-dark:var(--color-guerrini-reconstruccion)]',
+  },
 })
 export class Reconstruccion {
   private readonly imagesPath = '/assets/images';
@@ -53,9 +58,9 @@ export class Reconstruccion {
 
   // Ajustá los nombres de archivo a los tuyos
   protected readonly certifications: Certification[] = [
-    { brand: 'Kumho Tire', year: 2014, image: `${this.imagesPath}/certificaciones/cert-kumho.png` },
-    { brand: 'Fate', year: 2015, image: `${this.imagesPath}/certificaciones/cert-fate.png` },
-    { brand: 'Goodyear', year: 2015, image: `${this.imagesPath}/certificaciones/cert-goodyear.png` },
+    { brand: 'Kumho Tire', year: 2014, image: `${this.imagesPath}/certificaciones-taller/certificacion_kumho.png` },
+    { brand: 'Fate', year: 2015, image: `${this.imagesPath}/certificaciones-taller/certificacion_fate.jpg` },
+    { brand: 'Goodyear', year: 2015, image: `${this.imagesPath}/certificaciones-taller/certificacion_goodyear.jpg` },
   ];
 
   protected onQuote(request: QuoteRequest): void {

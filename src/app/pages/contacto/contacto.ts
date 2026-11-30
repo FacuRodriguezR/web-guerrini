@@ -48,22 +48,22 @@ export class Contacto {
         },
       ],
     },
-    {
-      icon: 'store',
-      title: 'Venta al Público',
-      description:
-        'Atención especializada para clientes particulares, venta de accesorios y servicios de mantenimiento.',
-      methods: [
-        { type: 'phone', label: 'Teléfono', value: '0800 122 2001', href: 'tel:08001222001' },
-        {
-          type: 'whatsapp',
-          label: 'WhatsApp',
-          value: '+54 9 261 205 2000',
-          href: 'https://wa.me/5492612052000',
-          external: true,
-        },
-      ],
-    },
+    // {
+    //   icon: 'store',
+    //   title: 'Venta al Público',
+    //   description:
+    //     'Atención especializada para clientes particulares, venta de accesorios y servicios de mantenimiento.',
+    //   methods: [
+    //     { type: 'phone', label: 'Teléfono', value: '0800 122 2001', href: 'tel:08001222001' },
+    //     {
+    //       type: 'whatsapp',
+    //       label: 'WhatsApp',
+    //       value: '+54 9 261 205 2000',
+    //       href: 'https://wa.me/5492612052000',
+    //       external: true,
+    //     },
+    //   ],
+    // },
   ];
 
   protected onQuote(request: QuoteRequest): void {

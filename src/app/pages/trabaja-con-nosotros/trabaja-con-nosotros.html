@@ -1,0 +1,52 @@
+<!-- ===== Intro ===== -->
+<app-page-hero eyebrow="Sumate al equipo" title="Trabajá con Nosotros" highlight="Nosotros">
+    ¡Estamos creciendo y queremos conocerte!
+</app-page-hero>
+
+<!-- ===== Contenido ===== -->
+<section class="relative -mt-10 pb-24 sm:-mt-12">
+    <div class="mx-auto max-w-6xl px-3 sm:px-6">
+        <article
+            class="rounded-3xl bg-white p-8 shadow-lg shadow-guerrini-black/5 ring-1 ring-guerrini-black/5 sm:p-10 lg:p-12">
+            <!-- Logos -->
+            <div
+                class="flex flex-col items-center justify-center gap-6 rounded-2xl bg-guerrini-gray-light px-6 py-8 sm:flex-row sm:gap-12">
+                <img [src]="guerriniLogo" alt="Guerrini Neumáticos" width="220" height="60"
+                    class="h-12 w-auto sm:h-14" />
+                <span aria-hidden="true" class="hidden h-12 w-px bg-guerrini-black/10 sm:block"></span>
+                <img [src]="autoshopLogo" alt="AutoShop Neumáticos y servicios" width="240" height="60"
+                    class="h-12 w-auto sm:h-14" />
+            </div>
+
+            <div class="mt-10 grid gap-8 lg:grid-cols-[1.4fr_1fr] lg:items-end">
+                <div class="space-y-4 text-lg leading-relaxed text-guerrini-gray">
+                    <p class="font-semibold text-guerrini-black">¡Estamos creciendo y queremos conocerte!</p>
+                    <p>
+                        Si querés formar parte de una empresa en plena expansión, subí tu CV a nuestra base de
+                        postulantes.
+                    </p>
+                    <p>
+                        Revisamos todas las aplicaciones y te contactaremos cuando tu perfil se ajuste a nuestras
+                        oportunidades.
+                    </p>
+                </div>
+
+                <div class="lg:text-right">
+                    <p class="text-3xl font-black tracking-tight text-guerrini-black sm:text-4xl">
+                        ¿Te <span class="text-guerrini-red">sumás</span>?
+                    </p>
+                    <a [href]="applyUrl" target="_blank" rel="noopener noreferrer"
+                        class="group mt-5 inline-flex items-center gap-2 rounded-xl bg-guerrini-red px-6 py-3.5 text-sm font-bold uppercase tracking-wide text-white shadow-md shadow-guerrini-red/30 transition-all hover:-translate-y-0.5 hover:bg-guerrini-red-dark hover:shadow-lg">
+                        Me sumo al equipo
+                        <svg class="size-4 transition-transform group-hover:translate-x-0.5" fill="none"
+                            viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
+                        </svg>
+                        <span class="sr-only">(se abre en una pestaña nueva)</span>
+                    </a>
+                </div>
+            </div>
+        </article>
+    </div>
+</section>

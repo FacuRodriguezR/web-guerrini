@@ -10,11 +10,13 @@ import { Brand, BrandsCarousel } from '../../shared/brands-carousel/brands-carou
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Home {
-  // Imágenes en /public/images/home/
+  private readonly carouselPath = '/assets/images/carousel/home';
+
   protected readonly slides: CarouselImage[] = [
-    { src: '/images/home/deposito-1.jpg', alt: 'Depósito de neumáticos de Guerrini' },
-    { src: '/images/home/deposito-2.jpg', alt: 'Racks de neumáticos en el centro de distribución' },
-    { src: '/images/home/deposito-3.jpg', alt: 'Planta de reconstrucción de neumáticos' },
+    { src: `${this.carouselPath}/01.casa_central.webp`, alt: 'Casa Central de Guerrini Neumáticos' },
+    { src: `${this.carouselPath}/02.deposito.webp`, alt: 'Depósito de neumáticos de Guerrini' },
+    { src: `${this.carouselPath}/03.reconstruccion1.webp`, alt: 'Planta de reconstrucción de neumáticos' },
+    { src: `${this.carouselPath}/04.reconstruccion2.webp`, alt: 'Proceso de reconstrucción en la planta de Guerrini' },
   ];
 
   private readonly brandsPath = '/assets/images/brand-guerrini';

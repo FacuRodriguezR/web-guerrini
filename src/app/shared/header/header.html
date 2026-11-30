@@ -1,4 +1,6 @@
-<header class="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-6 sm:pt-4">
+<header
+    class="fixed inset-x-0 top-0 z-50 px-3 pt-3 transition-transform duration-300 ease-out will-change-transform sm:px-6 sm:pt-4"
+    [class.-translate-y-full]="hidden()">
     <div class="relative mx-auto max-w-7xl overflow-hidden rounded-2xl border backdrop-blur-xl backdrop-saturate-150 transition-all duration-300"
         [class.border-white/50]="!scrolled()" [class.bg-white/60]="!scrolled()" [class.shadow-md]="!scrolled()"
         [class.border-guerrini-gray/15]="scrolled()" [class.bg-white/85]="scrolled()" [class.shadow-xl]="scrolled()">
@@ -28,9 +30,10 @@
 
             <div class="flex items-center gap-2">
                 <!-- CTA -->
-                <a routerLink="/cotizar"
+                <a href="https://bcra.guerrinisa.com/home" target="_blank" rel="noopener noreferrer"
                     class="hidden rounded-xl bg-guerrini-red px-5 py-2.5 text-sm font-bold uppercase tracking-wide text-white shadow-md shadow-guerrini-red/30 transition-all hover:-translate-y-0.5 hover:bg-guerrini-red-dark hover:shadow-lg hover:shadow-guerrini-red/40 active:translate-y-0 sm:inline-flex">
                     Consulta BCRA
+                    <span class="sr-only">(se abre en una pestaña nueva)</span>
                 </a>
 
                 <!-- Botón menú mobile -->
@@ -65,10 +68,11 @@
                     </li>
                     }
                     <li class="pt-2 sm:hidden">
-                        <a routerLink="/cotizar"
+                        <a href="https://bcra.guerrinisa.com/home" target="_blank" rel="noopener noreferrer"
                             class="block rounded-xl bg-guerrini-red px-4 py-3 text-center text-sm font-bold uppercase tracking-wide text-white shadow-md shadow-guerrini-red/30 hover:bg-guerrini-red-dark"
                             (click)="closeMenu()">
                             Consulta BCRA
+                            <span class="sr-only">(se abre en una pestaña nueva)</span>
                         </a>
                     </li>
                 </ul>

@@ -1,13 +1,14 @@
 <footer class="border-t-[14px] border-neutral-500 bg-neutral-800 text-neutral-300">
-    <div class="mx-auto grid max-w-6xl gap-10 px-8 py-10 md:grid-cols-[auto_1fr] md:gap-24 md:px-6 md:pb-28 md:pt-8">
-        <!-- Marca + redes (mobile: va segundo) -->
-        <div class="order-2 flex flex-col gap-8 md:order-1 md:gap-6">
+    <div
+        class="grid gap-10 px-8 py-10 md:grid-cols-[1fr_auto_auto_auto_1fr] md:gap-x-12 md:px-6 md:pb-28 md:pt-8 xl:gap-x-36">
+        <!-- Columna 1: vacía · Columna 2: marca + redes (mobile: va segundo) -->
+        <div class="order-2 flex flex-col gap-8 md:col-start-2 md:row-start-1 md:gap-6">
             <a routerLink="/" aria-label="Guerrini Neumáticos - Inicio" class="block">
-                <img src="logo-guerrini-footer.png" alt="Guerrini Neumáticos"
-                    class="h-auto w-full max-w-[370px] md:w-[275px]" />
+                <img src="/assets/images/icons/logo-guerrini-color.svg" alt="Guerrini Neumáticos"
+                    class="h-auto w-full max-w-[370px] md:w-[250px]" />
             </a>
 
-            <ul class="flex items-center justify-between md:justify-start md:gap-20">
+            <ul class="flex items-center justify-between md:w-[250px]">
                 @for (red of redes; track red.nombre) {
                 <li>
                     <a [href]="red.url" target="_blank" rel="noopener noreferrer" [attr.aria-label]="red.label"
@@ -42,17 +43,25 @@
             </ul>
         </div>
 
-        <!-- Links (mobile: va primero) -->
-        <nav aria-labelledby="footer-institucional" class="order-1 md:order-2">
+        <!-- Columnas 3 y 4: links · Columna 5: vacía (mobile: va primero) -->
+        <nav aria-labelledby="footer-institucional" class="order-1 md:col-span-2 md:col-start-3 md:row-start-1">
             <h2 id="footer-institucional" class="text-2xl font-bold text-red-600 md:text-lg">Institucional</h2>
             <ul
-                class="mt-1 grid gap-y-0.5 md:mt-0.5 md:grid-flow-col md:grid-cols-2 md:grid-rows-4 md:gap-x-24 md:gap-y-0">
+                class="mt-1 grid gap-y-0.5 md:mt-0.5 md:grid-flow-col md:grid-cols-[auto_auto] md:grid-rows-4 md:gap-x-12 md:gap-y-0 xl:gap-x-36">
                 @for (link of links; track link.ruta) {
                 <li>
+                    @if (isExternal(link.ruta)) {
+                    <a [href]="link.ruta" target="_blank" rel="noopener noreferrer"
+                        class="text-lg font-semibold text-neutral-400 transition hover:text-white md:text-sm">
+                        {{ link.label }}
+                        <span class="sr-only">(se abre en una pestaña nueva)</span>
+                    </a>
+                    } @else {
                     <a [routerLink]="link.ruta"
                         class="text-lg font-semibold text-neutral-400 transition hover:text-white md:text-sm">
                         {{ link.label }}
                     </a>
+                    }
                 </li>
                 }
             </ul>
@@ -62,6 +71,6 @@
     <!-- Barra inferior -->
     <div
         class="border-t-[28px] border-neutral-900/60 bg-neutral-950 py-3 text-center text-sm text-neutral-500 md:text-[11px]">
-        Diseñado por Guerrinisa S.A. © 2026 Todos los derechos reservados
+        Diseñado por Guerrinisa S.A. © {{ anio }} Todos los derechos reservados
     </div>
 </footer>

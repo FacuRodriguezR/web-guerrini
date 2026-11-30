@@ -14,6 +14,11 @@ interface NavItem {
   path: string;
 }
 
+/** Píxeles desde arriba en los que el header siempre se muestra */
+const TOP_OFFSET = 80;
+/** Movimiento mínimo de scroll para cambiar de estado (evita parpadeos) */
+const SCROLL_DELTA = 8;
+
 @Component({
   selector: 'app-header',
   imports: [RouterLink, RouterLinkActive],
@@ -41,6 +46,8 @@ export class Header {
 
   protected readonly menuOpen = signal(false);
   protected readonly scrolled = signal(false);
+  /** true mientras el usuario baja: el header se esconde */
+  protected readonly hidden = signal(false);
 
   constructor() {
     // afterNextRender solo corre en el navegador → seguro para SSR
@@ -48,13 +55,30 @@ export class Header {
       const win = this.document.defaultView;
       if (!win) return;
 
-      const onScroll = () => this.scrolled.set(win.scrollY > 16);
+      let lastY = win.scrollY;
+
+      const onScroll = () => {
+        const y = win.scrollY;
+        this.scrolled.set(y > 16);
+
+        // Cerca del tope o con el menú mobile abierto: siempre visible
+        if (y < TOP_OFFSET || this.menuOpen()) {
+          this.hidden.set(false);
+          lastY = y;
+          return;
+        }
+
+        const delta = y - lastY;
+        if (Math.abs(delta) < SCROLL_DELTA) return;
+
+        this.hidden.set(delta > 0); // baja → oculto · sube → visible
+        lastY = y;
+      };
+
       onScroll();
       win.addEventListener('scroll', onScroll, { passive: true });
 
-      this.destroyRef.onDestroy(() =>
-        win.removeEventListener('scroll', onScroll),
-      );
+      this.destroyRef.onDestroy(() => win.removeEventListener('scroll', onScroll));
     });
   }
 

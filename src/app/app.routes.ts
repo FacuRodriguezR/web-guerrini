@@ -31,6 +31,10 @@ export const routes: Routes = [
         loadComponent: () => import('./pages/reconstruccion/reconstruccion').then((m) => m.Reconstruccion),
     },
     {
+        path: 'trabaja-con-nosotros',
+        loadComponent: () => import('./pages/trabaja-con-nosotros/trabaja-con-nosotros').then((m) => m.TrabajaConNosotros),
+    },
+    {
         path: '**',
         redirectTo: 'home',
     }

@@ -28,7 +28,7 @@ export class Footer {
     { label: 'Nuestra empresa', ruta: '/nuestra-empresa' },
     { label: 'Contacto', ruta: '/contacto' },
     { label: 'Trabajá con nosotros', ruta: '/trabaja-con-nosotros' },
-    { label: 'Nuevos clientes', ruta: '/nuevos-clientes' },
+    { label: 'Nuevos clientes', ruta: 'https://redautoshop.com.ar/expo' },
   ];
 
   // Completá con las URLs reales
@@ -39,4 +39,9 @@ export class Footer {
   ];
 
   readonly anio = new Date().getFullYear();
+
+  /** true si la ruta es una URL externa (https://...) en vez de una ruta de la app */
+  protected isExternal(ruta: string): boolean {
+    return ruta.startsWith('http');
+  }
 }

@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { PageHero } from '../../shared/page-hero/page-hero';
 import { CarouselImage, CarouselImg } from '../../shared/carousel-img/carousel-img';
-import { FeaturesBand, Feature } from '../../shared/feature-band/feature-band';
+import { Feature, FeaturesBand } from '../../shared/feature-band/feature-band';
 
 
 interface Branch {
@@ -61,11 +61,15 @@ export class Minorista {
     },
   ];
 
-  // Ajustá los nombres de archivo a los tuyos
+  private readonly carouselPath = '/assets/images/carousel/minorista';
+
   protected readonly slides: CarouselImage[] = [
-    { src: `${this.imagesPath}/autoshop/local-1.jpg`, alt: 'Salón de ventas de AutoShop' },
-    { src: `${this.imagesPath}/autoshop/local-2.jpg`, alt: 'Área de servicios de AutoShop' },
-    { src: `${this.imagesPath}/autoshop/local-3.jpg`, alt: 'Sala de espera VIP de AutoShop' },
+    { src: `${this.carouselPath}/01.autoshop_casa_central.webp`, alt: 'Local AutoShop de Casa Central' },
+    { src: `${this.carouselPath}/03.gondolas_planta_baja.webp`, alt: 'Salón de ventas de AutoShop en Casa Central' },
+    { src: `${this.carouselPath}/02.gondolas_arriba.webp`, alt: 'Góndolas de productos y accesorios de AutoShop' },
+    { src: `${this.carouselPath}/04.Atención_personalizada.webp`, alt: 'Atención personalizada en AutoShop' },
+    { src: `${this.carouselPath}/05.vip_autoshop.webp`, alt: 'Sala de espera VIP de AutoShop' },
+    { src: `${this.carouselPath}/06.taller_Autoshop.webp`, alt: 'Taller de servicios de AutoShop' },
   ];
 
   protected readonly branches: Branch[] = [
