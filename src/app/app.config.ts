@@ -3,6 +3,7 @@ import { provideRouter, withInMemoryScrolling, withRouterConfig } from '@angular
 import { provideClientHydration, withEventReplay } from '@angular/platform-browser';
 
 import { routes } from './app.routes';
+import { provideHttpClient, withFetch } from '@angular/common/http';
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -14,5 +15,6 @@ export const appConfig: ApplicationConfig = {
       withRouterConfig({ onSameUrlNavigation: 'reload' }),
     ),
     provideClientHydration(withEventReplay()),
+    provideHttpClient(withFetch()),
   ],
 };

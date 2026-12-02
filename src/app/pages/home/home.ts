@@ -25,7 +25,7 @@ export class Home {
     { name: 'Kumho Tire', logo: `${this.brandsPath}/G_kumho_2024.png` },
     { name: 'Triangle Tire', logo: `${this.brandsPath}/Marcas_Triangle.png` },
     { name: 'Firemax Tire', logo: `${this.brandsPath}/Marcas_Firemax.png` },
-    { name: 'AutoShop Neumáticos y servicios', logo: `${this.brandsPath}/horizontal_positivo.png` },
+
     { name: 'Guerrini Reconstrucción', logo: `${this.brandsPath}/reconstruccion.png` },
     { name: 'Diamondback', logo: `${this.brandsPath}/diamondback.png` },
     { name: 'Speedways Tyres', logo: `${this.brandsPath}/speedways.png` },

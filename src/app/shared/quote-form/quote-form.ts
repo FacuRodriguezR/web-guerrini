@@ -37,7 +37,8 @@ export class QuoteForm {
   protected readonly sent = signal(false);
 
   protected readonly provincias = [
-    'Buenos Aires',
+    'Buenos Aires (Mar del Plata)',
+    'Buenos Aires (Provincia)',
     'Ciudad Autónoma de Buenos Aires',
     'Catamarca',
     'Chaco',

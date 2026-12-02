@@ -1,8 +1,11 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, DestroyRef, inject } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { NgOptimizedImage } from '@angular/common';
 import { PageHero } from '../../shared/page-hero/page-hero';
 import { QuoteForm, QuoteRequest } from '../../shared/quote-form/quote-form';
 import { Feature, FeaturesBand } from '../../shared/feature-band/feature-band';
+import { ReconstruccionMailService } from '../../services/reconstruccion-mail.service';
+
 
 
 interface Highlight {
@@ -28,6 +31,9 @@ interface Certification {
   },
 })
 export class Reconstruccion {
+  private readonly mail = inject(ReconstruccionMailService);
+  private readonly destroyRef = inject(DestroyRef);
+
   private readonly imagesPath = '/assets/images';
 
   protected readonly logo = `${this.imagesPath}/brand-guerrini/reconstruccion.png`;
@@ -64,7 +70,11 @@ export class Reconstruccion {
   ];
 
   protected onQuote(request: QuoteRequest): void {
-    // TODO: enviar al backend cuando esté el endpoint (ej. this.quoteService.send(request))
-    void request;
+    this.mail
+      .enviarSolicitud(request)
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe({
+        error: (err) => console.error('No se pudo enviar la solicitud de reconstrucción', err),
+      });
   }
 }

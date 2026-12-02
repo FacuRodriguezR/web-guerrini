@@ -33,7 +33,7 @@ export class Footer {
 
   // Completá con las URLs reales
   readonly redes: RedSocial[] = [
-    { nombre: 'linkedin', label: 'LinkedIn', url: 'https://www.linkedin.com/' },
+    { nombre: 'linkedin', label: 'LinkedIn', url: 'https://www.linkedin.com/in/guerrini-administrador-3a35bb219/' },
     { nombre: 'instagram', label: 'Instagram', url: 'https://www.instagram.com/' },
     { nombre: 'whatsapp', label: 'WhatsApp', url: 'https://wa.me/' },
   ];
